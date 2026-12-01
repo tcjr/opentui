@@ -44,6 +44,7 @@ export const RELEASE_PACKAGES: readonly ReleasePackage[] = [
   releasePackage("core", "@opentui/core"),
   releasePackage("react", "@opentui/react", true),
   releasePackage("solid", "@opentui/solid", true),
+  releasePackage("ember", "@opentui/ember", true),
   releasePackage("three", "@opentui/three", true),
   releasePackage("qrcode", "@opentui/qrcode", true),
   releasePackage("keymap", "@opentui/keymap", true),

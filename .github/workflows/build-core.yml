@@ -569,13 +569,18 @@ jobs:
         id: build
         run: |
           (cd packages/core && bun run build:lib)
-          for package in react solid keymap; do (cd "packages/$package" && bun run build --ci); done
+          for package in react solid ember keymap; do (cd "packages/$package" && bun run build --ci); done
           for package in qrcode ssh; do (cd "packages/$package" && bun run build); done
 
       # Run every package's tests even when an earlier package fails.
       - name: Typecheck SSH
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         working-directory: packages/ssh
+        run: bun run typecheck
+
+      - name: Typecheck Ember
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        working-directory: packages/ember
         run: bun run typecheck
 
       - name: Test React
@@ -586,6 +591,11 @@ jobs:
       - name: Test Solid
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         working-directory: packages/solid
+        run: bun run test
+
+      - name: Test Ember
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        working-directory: packages/ember
         run: bun run test
 
       - name: Test Keymap

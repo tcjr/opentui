@@ -105,6 +105,10 @@ jobs:
           cd ../../solid/dist && npm pack --dry-run
 
           echo ""
+          echo "📦 Checking @opentui/ember..."
+          cd ../../ember/dist && npm pack --dry-run
+
+          echo ""
           echo "📦 Checking @opentui/keymap..."
           cd ../../keymap/dist && npm pack --dry-run
 

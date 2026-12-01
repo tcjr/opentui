@@ -13,6 +13,7 @@ if [ "$1" != pull_request ]; then
     echo core=true
     echo react=true
     echo solid=true
+    echo ember=true
     echo keymap=true
     echo qrcode=true
     echo three=true
@@ -50,6 +51,7 @@ fi
 core=$shared
 react=$shared
 solid=$shared
+ember=$shared
 keymap=$shared
 qrcode=$shared
 ssh=$shared
@@ -64,6 +66,9 @@ if printf '%s\n' "$files" | grep -Eq '^packages/solid/'; then
     keymap=true
     qrcode=true
     ssh=true
+fi
+if printf '%s\n' "$files" | grep -Eq '^packages/ember/'; then
+    ember=true
 fi
 if printf '%s\n' "$files" | grep -Eq '^packages/keymap/'; then
     keymap=true
@@ -80,6 +85,7 @@ echo "native=$native"
 echo "core=$core"
 echo "react=$react"
 echo "solid=$solid"
+echo "ember=$ember"
 echo "keymap=$keymap"
 echo "qrcode=$qrcode"
 echo "three=$shared"
